@@ -2,6 +2,7 @@
 
 SimpleMusicSync is a cross-platform desktop application designed to be your all-in-one music player and library-to-device synchronizer. Built with a robust Rust backend and a sleek, vanilla JavaScript frontend, it offers blazing-fast performance, deep OS integration, and a premium user experience.
 
+If anyone has a better name than "SimpleMusicSync", feel free to let me know ;)
 ## Features
 
 - **Advanced Library Management:** Recursively scan folders, read metadata from various audio formats (MP3, FLAC, WAV, AAC, OGG, M4A), and manage your library efficiently using SQLite.
