@@ -1,0 +1,56 @@
+[package]
+name = "simple-music-sync"
+version = "0.1.0"
+description = "A cross-platform music player and library-to-device syncer"
+authors = ["SimpleMusicSync"]
+edition = "2021"
+
+[lib]
+name = "simple_music_sync_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+lofty = "0.21"
+rodio = { version = "0.19", features = ["symphonia-all"] }
+souvlaki = "0.10"
+walkdir = "2"
+tokio = { version = "1", features = ["full"] }
+strsim = "0.11"
+image = "0.25"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+sysinfo = "0.31"
+log = "0.4"
+env_logger = "0.11"
+chrono = { version = "0.4", features = ["serde"] }
+parking_lot = "0.12"
+sha2 = "0.10"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Storage_FileSystem",
+    "Win32_System_WindowsProgramming",
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Com",
+    "Win32_Devices_PortableDevices",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_System_Variant",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
