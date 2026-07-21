@@ -61,13 +61,7 @@ export function initMenuBar() {
   });
 
   document.getElementById('menu-exit')?.addEventListener('click', async () => {
-    try {
-      const { exit } = await import('@tauri-apps/plugin-process');
-      await exit(0);
-    } catch (e) {
-      // Fallback if plugin not available
-      window.close();
-    }
+    window.close();
   });
 
   // ── Tools Menu Actions ───────────────────────────────────────

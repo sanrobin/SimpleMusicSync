@@ -1,8 +1,7 @@
 import { listen } from '@tauri-apps/api/event';
 import { setState, batchUpdate, getState } from './state.js';
 import { formatTime } from './utils.js';
-import { isSendNotificationEnabled } from '@tauri-apps/plugin-notification';
-import { sendNotification } from '@tauri-apps/plugin-notification';
+import { isPermissionGranted, requestPermission, sendNotification } from '@tauri-apps/plugin-notification';
 
 /**
  * Initialize event listeners from the Rust backend.
@@ -81,7 +80,11 @@ export async function initEventListeners() {
     const { title, body } = event.payload;
     
     try {
-      const permissionGranted = await isSendNotificationEnabled();
+      let permissionGranted = await isPermissionGranted();
+      if (!permissionGranted) {
+          const permission = await requestPermission();
+          permissionGranted = permission === 'granted';
+      }
       if (permissionGranted) {
         sendNotification({ title, body });
       }
