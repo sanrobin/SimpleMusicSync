@@ -53,8 +53,7 @@ fn list_devices_windows() -> Vec<Device> {
                 // Check if it's a removable drive
                 let drive_type = unsafe { GetDriveTypeW(drive_ptr) };
 
-                // DRIVE_REMOVABLE = 2
-                if drive_type.0 == 2 {
+                if drive_type == 2 {
                     // Get volume info
                     let mut vol_name = vec![0u16; 256];
                     let mut fs_name = vec![0u16; 256];

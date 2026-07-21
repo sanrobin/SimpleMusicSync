@@ -57,14 +57,14 @@ fn list_mtp_windows() -> Vec<Device> {
 
     // Get device count
     let mut count = 0u32;
-    let result = unsafe { manager.GetDevices(None, &mut count) };
+    let result = unsafe { manager.GetDevices(std::ptr::null_mut(), &mut count) };
     if result.is_err() || count == 0 {
         return devices;
     }
 
     // Get device IDs
     let mut device_ids: Vec<PWSTR> = vec![PWSTR::null(); count as usize];
-    let result = unsafe { manager.GetDevices(Some(device_ids.as_mut_ptr()), &mut count) };
+    let result = unsafe { manager.GetDevices(device_ids.as_mut_ptr(), &mut count) };
     if result.is_err() {
         return devices;
     }
@@ -115,7 +115,7 @@ fn get_wpd_device_name(
     let _ = unsafe {
         manager.GetDeviceFriendlyName(
             windows::core::PCWSTR(device_id.0),
-            None,
+            windows::core::PWSTR(std::ptr::null_mut()),
             &mut name_len,
         )
     };
@@ -128,7 +128,7 @@ fn get_wpd_device_name(
     let result = unsafe {
         manager.GetDeviceFriendlyName(
             windows::core::PCWSTR(device_id.0),
-            Some(name_buf.as_mut_ptr()),
+            windows::core::PWSTR(name_buf.as_mut_ptr()),
             &mut name_len,
         )
     };

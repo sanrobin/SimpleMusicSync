@@ -409,15 +409,7 @@ pub fn run() {
                     use tauri::Manager;
                     app.get_webview_window("main")
                         .and_then(|w| {
-                            use raw_window_handle::HasWindowHandle;
-                            w.window_handle().ok().and_then(|handle| {
-                                match handle.as_raw() {
-                                    raw_window_handle::RawWindowHandle::Win32(h) => {
-                                        Some(h.hwnd.get() as *mut std::ffi::c_void)
-                                    }
-                                    _ => None,
-                                }
-                            })
+                            w.hwnd().ok().map(|hwnd| hwnd.0 as *mut std::ffi::c_void)
                         })
                 }
                 #[cfg(not(target_os = "windows"))]
