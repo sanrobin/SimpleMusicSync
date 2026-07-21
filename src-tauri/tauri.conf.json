@@ -39,10 +39,5 @@
         "bundleMediaFramework": true
       }
     }
-  },
-  "plugins": {
-    "notification": {
-      "enabled": true
-    }
   }
 }
